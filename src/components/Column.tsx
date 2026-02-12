@@ -12,17 +12,11 @@ interface ColumnProps {
 export default function Column({ title, status }: ColumnProps) {
   const { tasks, updateTaskStatus, draggedTaskId, setDraggedTaskId } = useTaskStore();
 
-  // FILTER LOGIC:
-  // Hər sütun ancaq özünə aid olan taskları götürür.
-  // useMemo istifadə edirik ki, hər renderdə yenidən filterləməsin (Performance!).
   const filteredTasks = useMemo(
     () => tasks.filter((task) => task.status === status),
     [tasks, status]
   );
 
-  // DRAG & DROP Hadisələri:
-  
-  // 1. handleDrop: Taskı sütunun üstünə buraxanda işə düşür
   const handleDrop = (e: React.DragEvent<HTMLDivElement>) => {
     e.preventDefault(); // Brauzerin standart hərəkətini bloklayırıq
     if (draggedTaskId) {
@@ -31,9 +25,9 @@ export default function Column({ title, status }: ColumnProps) {
     }
   };
 
-  // 2. handleDragOver: Sütunun üstündə gəzdirəndə icazə vermək lazımdır
   const handleDragOver = (e: React.DragEvent<HTMLDivElement>) => {
-    e.preventDefault(); // Bu mütləqdir, yoxsa Drop işləməz!
+    e.preventDefault(); 
+    console.log(title)
   };
 
   return (
