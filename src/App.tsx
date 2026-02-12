@@ -7,7 +7,7 @@ function App() {
   const { openModal } = useTaskStore();
 
   return (
-    <div className="min-h-screen bg-gray-50 p-8 text-gray-900">
+    <div className="min-h-screen bg-gray-50 dark:bg-[#242424] text-gray-900 dark:text-white p-8 transition-colors duration-200">
       <Toaster position="top-center" /> 
       <div className="max-w-7xl mx-auto">
         <header className="mb-10 flex flex-col md:flex-row justify-between items-center gap-4">
